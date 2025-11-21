@@ -1,0 +1,94 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dodaj pracownika – Nr zdającego: 34"
+        Height="298" Width="700"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16,39,16,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Header="Dane Pracownika" Grid.Row="0" Padding="12" Margin="0,0,410,39">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="Imię"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="ImieTextBox" Margin="8,0,0,0" TextChanged="ImieTextBox_TextChanged"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="Nazwisko"/>
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="NazwiskoTextBox" Margin="8,0,0,0"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" VerticalAlignment="Center" Text="Stanowisko"/>
+                <ComboBox Grid.Row="4" x:Name="StanowiskoComboBox" Margin="137,0,0,0"
+                          SelectedIndex="0" Grid.ColumnSpan="2">
+                    <ComboBoxItem>Kierownik</ComboBoxItem>
+                    <ComboBoxItem>Starszy programista</ComboBoxItem>
+                    <ComboBoxItem>Młodszy programista</ComboBoxItem>
+                    <ComboBoxItem>Tester</ComboBoxItem>
+                </ComboBox>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Hasło" Padding="12" Margin="334,0,18,39">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="37.556"/>
+                    <ColumnDefinition Width="122.444"/>
+                    <ColumnDefinition Width="129*"/>
+                    <ColumnDefinition Width="343*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="12"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Długość hasła" Grid.ColumnSpan="2"/>
+                <TextBox Grid.Row="0" Grid.Column="2" x:Name="DlugoscHaslaTextBox" Margin="8,0,0,12"
+                         HorizontalAlignment="Left" Width="80" Grid.RowSpan="2"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Top" Text="Zawartość" Grid.ColumnSpan="2"/>
+                <StackPanel Grid.Row="2" Grid.Column="2" Margin="8,0,0,0" Orientation="Vertical" Grid.ColumnSpan="2">
+                    <CheckBox x:Name="MalaLiteraCheckBox" Content="Małe i duże litery" IsChecked="True" Checked="LiteraCheckBox_Checked"/>
+                    <CheckBox x:Name="CyfryCheckBox" Content="Cyfry" IsChecked="True"/>
+                    <CheckBox x:Name="ZnakiSpecjalneCheckBox" Content="Znaki specjalne" IsChecked="False"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" Text="Wygenerowane hasło" Grid.ColumnSpan="2"/>
+                <TextBox Grid.Row="6" Grid.Column="2" x:Name="WygenerowaneHasloTextBox" Margin="8,12,0,0"
+                         IsReadOnly="True" Grid.RowSpan="2" Grid.ColumnSpan="2"/>
+
+                <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Left" Grid.Column="3" Margin="105,12,0,0">
+                    <Button x:Name="GenerujHasloButton" Content="Generuj hasło" Width="130" Margin="0,0,8,0"/>
+                    <Button x:Name="ZatwierdzButton" Content="Zatwierdź" Width="100"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"/>
+    </Grid>
+</Window>
